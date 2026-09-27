@@ -1,0 +1,13 @@
+{
+  "id": "com.playos.sample-osk",
+  "name": "OSK Demo",
+  "version": "1.0.0",
+  "executable": "bin/game",
+  "api_version": 1,
+  "graphics": "gles3",
+  "architecture": "x86_64",
+  "controllers": true,
+  "network": false,
+  "description": "Sprint 17 OSK proof: a game raises the system on-screen keyboard through libplayos and echoes the committed text. The keyboard is rendered by the trusted overlay, not by the game, so it cannot be faked.",
+  "icon": "assets/icon.png"
+}
