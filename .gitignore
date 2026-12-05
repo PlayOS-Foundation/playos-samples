@@ -1,2 +1,5 @@
 # Build output
 build/
+
+# Local-only PSP Galaga port (unlicensed upstream, Namco assets)
+galaga-psp/
