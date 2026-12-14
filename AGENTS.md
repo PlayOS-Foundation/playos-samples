@@ -1,6 +1,6 @@
 # AGENTS.md — playos-samples
 
-> **Implementation status:** 🔴 Pre-implementation — repository scaffold only. No sample projects, games, or apps yet.
+> **Implementation status:** 🟢 16 samples — 15 Raylib apps using `libplayos`, plus `galaga-psp` (local-only, gitignored, not a release artifact). `sdk-reference` is the canonical one-source/three-profiles example; `osk-demo` and `touch-demo` cover the S17 OSK/touch extensions and build through the image (no CMakeLists). Every sample ships a `manifest.json` with `api_version: 1`.
 
 ## What this repository is
 
@@ -14,39 +14,38 @@ Example games and applications for PlayOS, demonstrating correct use of `libplay
 4. **Document the API surface used.** Each sample README must list which `playos_*` functions it exercises, so developers can use it as a learning reference.
 5. **Spec first.** Sample behavior and API usage must conform to `playos-spec/src/platform-api.md`.
 
-## Planned Samples
+## Samples
 
-| Sample | Purpose | API Surface |
-|---|---|---|
-| `hello-playos` | Minimal init/lifecycle loop | `playos_system_api_version()`, `playos_lifecycle_poll()`, `playos_log()` |
-| `rotating-squares` | Rotating squares rendered via Raylib | Raylib render API + `playos_lifecycle_poll()`, `playos_input_get_controller_state()` |
-| `controller-visualizer` | On-screen gamepad that lights controls as they're actuated (port of raylib `core_input_gamepad`) | Raylib render API + `playos_input_get_controller_state()`, `playos_input_button_down()` |
-| `audio-sine` | Play a sine wave through ALSA | `playos_audio_open`, `playos_audio_write` |
-| `audio-module` | Stream a FastTracker II (.xm) module through raylib with a pulsing-circle visualizer (port of raylib `audio_module_playing`) | Raylib `LoadMusicStream`/`UpdateMusicStream`/`SetMusicPitch` + `playos_lifecycle_poll()` |
-| `colors-palette` | Interactive 7×3 grid of raylib's 21 built-in colors (port of raylib `shapes_colors_palette`) | Raylib `DrawRectangleRec`/`DrawRectangleLinesEx` + `playos_lifecycle_poll()`/`_wait()`, raylib gamepad input |
-| `bullet-hell` | Spinning magic circle spraying a radial bullet fan with live spawner tuning (port of raylib `shapes_bullet_hell`) | Raylib `RenderTexture`/`DrawTexturePro`/`DrawCircleV` + `playos_lifecycle_poll()`/`_wait()`, raylib gamepad input |
-| `save-game` | Read/write save data | `playos_storage_get_saves_path()`, `playos_storage_atomic_write()` |
-| `full-game-template` | Complete game loop with all subsystems | All API modules |
+| Sample | Purpose |
+|---|---|
+| `sdk-reference` | Canonical reference: one `main.c` for device/desktop/emulator; system, lifecycle, input, storage, logging + raylib scene |
+| `invaders` | Complete single-screen arcade shooter (full game reference) |
+| `bunnymark` | Up to 80,000 textured bunnies — renderer throughput |
+| `rotating-squares` | Minimal raylib animation through the PlayOS backend |
+| `colors-palette` | Interactive 7×3 grid of raylib's 21 built-in colours |
+| `bullet-hell` | Radial bullet fan with live spawner tuning |
+| `background-scrolling` | Port of raylib `textures_background_scrolling` |
+| `cel-shading` | Port of raylib `shaders_cel_shading` |
+| `fog` | Port of raylib `shaders_fog_rendering` |
+| `spotlight` | Port of raylib `shaders_spotlight_rendering` |
+| `controller-visualizer` | On-screen gamepad driven by `playos_input_get_controller_state()` |
+| `audio-sine` | Audio-device state probe (sine playback placeholder) |
+| `audio-module` | `.xm` module playback with visualizer (raylib audio) |
+| `osk-demo` | Raises the system OSK via `playos_input_request_text()` and echoes committed text |
+| `touch-demo` | Draws/logs touch contacts via `playos_input_get_touch_state()` |
+| `galaga-psp` | Local-only Galaga port; ignored, not a release artifact |
 
-## Repository Layout (target)
+## Repository Layout
+
+Each sample is self-contained: `src/main.c`, `manifest.json` (`id`, `executable: bin/game`, `api_version`), assets, README and (except the two image-built input demos) a `CMakeLists.txt`.
 
 ```
-hello-playos/
-├── README.md
-├── CMakeLists.txt
-└── src/
-    └── main.c
-
-rotating-squares/
+sdk-reference/
 ├── README.md
 ├── CMakeLists.txt
 ├── manifest.json
 ├── assets/
-│   └── icon.png
-└── src/
-    └── main.c
-
-... (one directory per sample)
+└── src/main.c
 ```
 
 ## Code Conventions
@@ -54,19 +53,28 @@ rotating-squares/
 - C99 for raw libplayos samples.
 - Each sample is self-contained — no shared libraries between samples.
 - `README.md` in each sample directory explains build, run, and API surface used.
-- Use the stub backend (`-DPLAYOS_BACKEND=stub`) for host development and testing.
+- Use the SDK's desktop profile (stub backend) for host development; device binaries must be musl.
 
 ## Build Commands
 
-```sh
-# Per-sample build (example):
-cd hello-playos
-cmake -B build -DPLAYOS_BACKEND=stub
-cmake --build build
+The SDK tree (`PLAYOS_SDK=/path/to/playos-tools/sdk`) is generated from a
+Buildroot output with `playos-refdistro/scripts/export-sdk.sh output/ally`.
 
-# Run on host (stub backend):
-./build/hello-playos
+```sh
+export PLAYOS_SDK=/path/to/playos-tools/sdk
+
+# Per-sample, same source for all three profiles:
+"$PLAYOS_SDK/scripts/build-device.sh"  sdk-reference    # musl bin/game
+"$PLAYOS_SDK/scripts/build-desktop.sh" sdk-reference    # host window
+"$PLAYOS_SDK/scripts/build-emulator.sh" sdk-reference   # device build in QEMU
 ```
+
+## Running on the Ally
+
+Copy the built sample directory (binary, `manifest.json`, assets) to
+`/data/games/<manifest-id>/` (using `playos-dev`/SSH), then launch it from the
+shell library or boot with `playos.autostart=<id>`. The directory name must be
+the manifest `id`, not the source directory name.
 
 ## What NOT to Do
 
