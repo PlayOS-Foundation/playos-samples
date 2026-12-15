@@ -1,6 +1,6 @@
 # AGENTS.md — playos-samples
 
-> **Implementation status:** 🟢 16 samples — 15 Raylib apps using `libplayos`, plus `galaga-psp` (local-only, gitignored, not a release artifact). `sdk-reference` is the canonical one-source/three-profiles example; `osk-demo` and `touch-demo` cover the S17 OSK/touch extensions and build through the image (no CMakeLists). Every sample ships a `manifest.json` with `api_version: 1`.
+> **Implementation status:** 🟢 17 samples — 16 Raylib apps using `libplayos`, plus `galaga-psp` (local-only, gitignored, not a release artifact). `sdk-reference` is the canonical one-source/three-profiles example; `osk-demo` and `touch-demo` cover the S17 OSK/touch extensions and now ship a `CMakeLists.txt` like the rest (the image package still compiles them directly). Every sample ships a `manifest.json` with `api_version: 1`.
 
 ## What this repository is
 
@@ -31,13 +31,14 @@ Example games and applications for PlayOS, demonstrating correct use of `libplay
 | `controller-visualizer` | On-screen gamepad driven by `playos_input_get_controller_state()` |
 | `audio-sine` | Audio-device state probe (sine playback placeholder) |
 | `audio-module` | `.xm` module playback with visualizer (raylib audio) |
+| `metracker` | Tracker player: `.xm`/`.mod` playback, pattern grid, channel meters, scope/spectrum/waterfall at native 1080p |
 | `osk-demo` | Raises the system OSK via `playos_input_request_text()` and echoes committed text |
 | `touch-demo` | Draws/logs touch contacts via `playos_input_get_touch_state()` |
 | `galaga-psp` | Local-only Galaga port; ignored, not a release artifact |
 
 ## Repository Layout
 
-Each sample is self-contained: `src/main.c`, `manifest.json` (`id`, `executable: bin/game`, `api_version`), assets, README and (except the two image-built input demos) a `CMakeLists.txt`.
+Each sample is self-contained: `src/main.c`, `manifest.json` (`id`, `executable: bin/game`, `api_version`), assets, README and a `CMakeLists.txt`.
 
 ```
 sdk-reference/

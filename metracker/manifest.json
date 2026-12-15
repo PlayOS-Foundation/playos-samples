@@ -1,0 +1,13 @@
+{
+  "id": "com.playos.sample-metracker",
+  "name": "METracker",
+  "version": "1.0.0",
+  "executable": "bin/game",
+  "api_version": 1,
+  "graphics": "gles3",
+  "architecture": "x86_64",
+  "controllers": true,
+  "network": false,
+  "description": "PlayOS module tracker player: pattern view, channel meters, scope, spectrum and waterfall, with a bundled XM/MOD demo.",
+  "icon": "assets/icon.png"
+}
