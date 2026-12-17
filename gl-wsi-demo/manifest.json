@@ -1,0 +1,13 @@
+{
+  "id": "com.playos.sample-gl-wsi",
+  "name": "GL WSI Demo",
+  "version": "1.0.0",
+  "executable": "bin/game",
+  "api_version": 1,
+  "graphics": "gles3",
+  "architecture": "x86_64",
+  "controllers": true,
+  "network": false,
+  "description": "Raw Wayland + EGL reference client (no raylib): GLES3 default or desktop OpenGL 4.6 core build. A changes tint, B exits.",
+  "icon": "assets/icon.png"
+}

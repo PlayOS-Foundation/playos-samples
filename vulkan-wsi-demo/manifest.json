@@ -1,0 +1,13 @@
+{
+  "id": "com.playos.sample-vulkan-wsi",
+  "name": "Vulkan WSI Demo",
+  "version": "1.0.0",
+  "executable": "bin/game",
+  "api_version": 1,
+  "graphics": "vulkan",
+  "architecture": "x86_64",
+  "controllers": true,
+  "network": false,
+  "description": "Raw Wayland + Vulkan 1.3 reference client (no raylib) with committed SPIR-V shaders. A changes tint, B exits.",
+  "icon": "assets/icon.png"
+}
