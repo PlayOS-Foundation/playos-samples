@@ -32,6 +32,12 @@ find_library(RAYLIB_LIB raylib
 
 add_executable(game src/main.c)
 target_include_directories(game PRIVATE ${PLAYOS_INCLUDE_DIR} ${RAYLIB_INCLUDE_DIR})
+
+# Sprint 62: optional header-only frame telemetry when the exported SDK has it
+if(DEFINED ENV{PLAYOS_SDK} AND EXISTS "$ENV{PLAYOS_SDK}/include/playos_perf.h")
+    target_include_directories(game PRIVATE "$ENV{PLAYOS_SDK}/include")
+    target_compile_definitions(game PRIVATE PLAYOS_HAVE_PERF=1 _POSIX_C_SOURCE=199309L)
+endif()
 target_link_libraries(game PRIVATE ${PLAYOS_LIB} ${RAYLIB_LIB} m)
 
 # The manifest references "bin/game" relative to the installed game dir.

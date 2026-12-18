@@ -15,6 +15,10 @@
  */
 #include <raylib.h>
 #include <playos/playos.h>
+#ifdef PLAYOS_HAVE_PERF
+#define PLAYOS_PERF_IMPLEMENTATION
+#include <playos_perf.h>
+#endif
 
 #include <stdint.h>
 #include <stdio.h>
@@ -176,6 +180,7 @@ int main(void)
 
     InitWindow(1280, 720, "PlayOS SDK Reference");
     SetTargetFPS(60);
+    double last_frame_time = GetTime();
 
     while (g.running && !WindowShouldClose()) {
         handle_lifecycle();
@@ -185,6 +190,7 @@ int main(void)
              * backend does not feed WindowShouldClose, so a terminate only
              * arrives through handle_lifecycle(). */
             WaitTime(0.05);
+            last_frame_time = GetTime();
             continue;
         }
 
@@ -226,6 +232,14 @@ int main(void)
         EndDrawing();
 
         g.frames++;
+#ifdef PLAYOS_HAVE_PERF
+        {
+            double now = GetTime();
+            double dt_ms = (now - last_frame_time) * 1000.0;
+            last_frame_time = now;
+            playos_perf_frame(dt_ms);
+        }
+#endif
     }
 
     save_session_count();
