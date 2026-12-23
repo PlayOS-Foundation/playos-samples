@@ -21,6 +21,11 @@
 #include "xdg-shell-client-protocol.h"
 #include <playos/playos.h>
 
+#ifdef PLAYOS_HAVE_PERF
+#define PLAYOS_PERF_IMPLEMENTATION
+#include <playos_perf.h>
+#endif
+
 #if defined(PLAYOS_GL_API_GL46)
 #  ifndef GL_GLEXT_PROTOTYPES
 #    define GL_GLEXT_PROTOTYPES 1
@@ -97,6 +102,7 @@ typedef struct {
     float  tint;
     unsigned long long start_ms;
     unsigned long long next_frame_ms;
+    unsigned long long last_frame_ms;
     unsigned long long frames;
 
     playos_button_mask_t prev_buttons;
@@ -166,6 +172,7 @@ handle_lifecycle(void)
         case PLAYOS_LIFECYCLE_FOREGROUND:
         case PLAYOS_LIFECYCLE_RESUME:
             g.backgrounded = 0;
+            g.last_frame_ms = now_ms();
             break;
         case PLAYOS_LIFECYCLE_BACKGROUND:
             g.backgrounded = 1;
@@ -651,6 +658,14 @@ render_frame(void)
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
     eglSwapBuffers(g.egl_display, g.egl_surface);
     g.frames++;
+#ifdef PLAYOS_HAVE_PERF
+    {
+        unsigned long long now = now_ms();
+        double dt_ms = (double)(now - g.last_frame_ms);
+        g.last_frame_ms = now;
+        playos_perf_frame(dt_ms);
+    }
+#endif
 }
 
 static void
@@ -718,6 +733,7 @@ main(void)
                  g.height);
     g.start_ms = now_ms();
     g.next_frame_ms = g.start_ms;
+    g.last_frame_ms = g.start_ms;
 
     while (g.running && !g_signal_stop) {
         long long elapsed;

@@ -33,6 +33,11 @@
 
 #include "raylib.h"
 
+#ifdef PLAYOS_HAVE_PERF
+#define PLAYOS_PERF_IMPLEMENTATION
+#include <playos_perf.h>
+#endif
+
 #include <math.h>    /* cosf(), sinf() */
 #include <stdbool.h>
 #include <stdlib.h>  /* calloc(), free() via RL_CALLOC/RL_FREE */
@@ -115,6 +120,7 @@ main(void)
 
     bool running   = true;
     bool suspended = false;
+    double last_frame_time = GetTime();
 
     while (running) {
         /* ── Lifecycle (required: the only reliable exit path) ── */
@@ -126,8 +132,10 @@ main(void)
             PLAYOS_LOG_I(TAG, "lifecycle: %s", lifecycle_name(ev));
             if (ev == PLAYOS_LIFECYCLE_TERMINATE)
                 running = false;
-            else if (ev == PLAYOS_LIFECYCLE_FOREGROUND || ev == PLAYOS_LIFECYCLE_RESUME)
+            else if (ev == PLAYOS_LIFECYCLE_FOREGROUND || ev == PLAYOS_LIFECYCLE_RESUME) {
                 suspended = false;
+                last_frame_time = GetTime();
+            }
             continue;
         }
 
@@ -304,6 +312,14 @@ main(void)
                        (Rectangle){ dstX, dstY, dstW, dstH },
                        (Vector2){ 0, 0 }, 0, WHITE);
         EndDrawing();
+#ifdef PLAYOS_HAVE_PERF
+        {
+            double now = GetTime();
+            double dt_ms = (now - last_frame_time) * 1000.0;
+            last_frame_time = now;
+            playos_perf_frame(dt_ms);
+        }
+#endif
     }
 
     /* ── De-initialization ── */

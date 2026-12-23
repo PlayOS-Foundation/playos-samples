@@ -17,6 +17,11 @@
 #include "xdg-shell-client-protocol.h"
 #include <playos/playos.h>
 
+#ifdef PLAYOS_HAVE_PERF
+#define PLAYOS_PERF_IMPLEMENTATION
+#include <playos_perf.h>
+#endif
+
 #include <errno.h>
 #include <signal.h>
 #include <poll.h>
@@ -77,6 +82,7 @@ typedef struct {
     uint32_t         current_frame;
 
     unsigned long long start_ms;
+    unsigned long long last_frame_ms;
     unsigned long long frames;
     float            tint;
     playos_button_mask_t prev_buttons;
@@ -140,6 +146,7 @@ handle_lifecycle(void)
         case PLAYOS_LIFECYCLE_FOREGROUND:
         case PLAYOS_LIFECYCLE_RESUME:
             g.backgrounded = 0;
+            g.last_frame_ms = now_ms();
             break;
         case PLAYOS_LIFECYCLE_BACKGROUND:
         case PLAYOS_LIFECYCLE_SUSPEND:
@@ -1164,6 +1171,14 @@ draw_frame(void)
 
     g.current_frame = (frame + 1) % MAX_FRAMES_IN_FLIGHT;
     g.frames++;
+#ifdef PLAYOS_HAVE_PERF
+    {
+        unsigned long long now = now_ms();
+        double dt_ms = (double)(now - g.last_frame_ms);
+        g.last_frame_ms = now;
+        playos_perf_frame(dt_ms);
+    }
+#endif
     return 0;
 }
 
@@ -1257,6 +1272,7 @@ main(void)
 
     PLAYOS_LOG_I("vulkan-wsi-demo", "size=%dx%d", g.width, g.height);
     g.start_ms = now_ms();
+    g.last_frame_ms = g.start_ms;
 
     while (g.running && !g_signal_stop) {
         unsigned long long frame_start;

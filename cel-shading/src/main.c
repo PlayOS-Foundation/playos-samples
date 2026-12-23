@@ -32,6 +32,11 @@
 #include "raymath.h"
 #include "rlgl.h"   // rlSetCullFace / RL_CULL_FACE_* for the outline pass
 
+#ifdef PLAYOS_HAVE_PERF
+#define PLAYOS_PERF_IMPLEMENTATION
+#include <playos_perf.h>
+#endif
+
 #include <math.h>
 #include <stdarg.h>
 #include <stdbool.h>
@@ -161,6 +166,7 @@ main(void)
 
     bool running   = true;
     bool suspended = false;
+    double last_frame_time = GetTime();
 
     while (running)
     {
@@ -174,8 +180,10 @@ main(void)
             PLAYOS_LOG_I(TAG, "lifecycle: %s", lifecycle_name(ev));
             if (ev == PLAYOS_LIFECYCLE_TERMINATE)
                 running = false;
-            else if (ev == PLAYOS_LIFECYCLE_FOREGROUND || ev == PLAYOS_LIFECYCLE_RESUME)
+            else if (ev == PLAYOS_LIFECYCLE_FOREGROUND || ev == PLAYOS_LIFECYCLE_RESUME) {
                 suspended = false;
+                last_frame_time = GetTime();
+            }
             continue;
         }
 
@@ -269,6 +277,14 @@ main(void)
         DrawText(TextFormat("Bands: %.0f  [D-PAD/E/Q]", numBands), 10, (int)(115 * scale), (int)(20 * scale), DARKGRAY);
 
         EndDrawing();
+#ifdef PLAYOS_HAVE_PERF
+        {
+            double now = GetTime();
+            double dt_ms = (now - last_frame_time) * 1000.0;
+            last_frame_time = now;
+            playos_perf_frame(dt_ms);
+        }
+#endif
     }
 
     UnloadModel(model);

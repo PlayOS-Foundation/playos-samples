@@ -51,5 +51,11 @@ add_dependencies(game vulkan-wsi-protocols)
 target_include_directories(game PRIVATE ${PLAYOS_INCLUDE_DIR} "${GEN_DIR}")
 target_compile_options(game PRIVATE -Wall -Wextra)
 target_link_libraries(game PRIVATE ${VULKAN_LIB} ${WAYLAND_CLIENT_LIB} ${PLAYOS_LIB} m)
+
+# Sprint 64: optional header-only frame telemetry when the exported SDK has it
+if(DEFINED ENV{PLAYOS_SDK} AND EXISTS "$ENV{PLAYOS_SDK}/include/playos_perf.h")
+    target_include_directories(game PRIVATE "$ENV{PLAYOS_SDK}/include")
+    target_compile_definitions(game PRIVATE PLAYOS_HAVE_PERF=1)
+endif()
 set_target_properties(game PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")

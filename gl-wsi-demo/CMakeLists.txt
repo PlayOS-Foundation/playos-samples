@@ -76,5 +76,11 @@ target_include_directories(game PRIVATE ${SAMPLE_INCLUDES} "${GEN_DIR}")
 target_compile_definitions(game PRIVATE ${SAMPLE_DEFS})
 target_compile_options(game PRIVATE -Wall -Wextra)
 target_link_libraries(game PRIVATE ${SAMPLE_LIBS})
+
+# Sprint 64: optional header-only frame telemetry when the exported SDK has it
+if(DEFINED ENV{PLAYOS_SDK} AND EXISTS "$ENV{PLAYOS_SDK}/include/playos_perf.h")
+    target_include_directories(game PRIVATE "$ENV{PLAYOS_SDK}/include")
+    target_compile_definitions(game PRIVATE PLAYOS_HAVE_PERF=1)
+endif()
 set_target_properties(game PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
