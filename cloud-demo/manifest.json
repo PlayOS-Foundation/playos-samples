@@ -1,0 +1,52 @@
+{
+  "id": "com.example.cloud-demo",
+  "name": "Cloud Demo",
+  "version": "1.0.0",
+  "executable": "bin/game",
+  "api_version": 1,
+  "graphics": "none",
+  "architecture": "x86_64",
+  "controllers": false,
+  "network": true,
+  "description": "PlayOSUniverse leaderboard/achievement reference using libplayos cloud services with local-first offline fallback.",
+  "icon": "assets/icon.png",
+  "leaderboards": [
+    {
+      "id": "high",
+      "name": "High score",
+      "description": "Best score in a run",
+      "score_type": "integer",
+      "order": "higher",
+      "min": 0,
+      "max": 1000000,
+      "unit": "pts",
+      "visibility": "public"
+    },
+    {
+      "id": "fast",
+      "name": "Fast clear",
+      "description": "Fastest completion time",
+      "score_type": "duration_ms",
+      "order": "lower",
+      "min": 1,
+      "max": 86400000,
+      "unit": "ms",
+      "visibility": "public"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first-run",
+      "name": "First run",
+      "description": "Finish your first run",
+      "points": 10
+    },
+    {
+      "id": "score-100",
+      "name": "Century",
+      "description": "Reach 100 points",
+      "points": 25,
+      "target": 100
+    }
+  ]
+}
