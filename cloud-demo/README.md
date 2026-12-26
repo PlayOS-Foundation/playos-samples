@@ -1,6 +1,7 @@
 # cloud-demo
 
-Reference for the PlayOSUniverse cloud services (Sprint 112): leaderboard submissions
+Reference for the PlayOSUniverse cloud services (Sprint 112; built against `libplayos`
+0.7.0 / `PLAYOS_API_VERSION 1`; last verified 2026-12-25): leaderboard submissions
 (`playos_leaderboard_submit`, `playos_leaderboard_get`) and achievements
 (`playos_achievement_progress`, `playos_achievement_unlock`, `playos_achievement_list`).
 

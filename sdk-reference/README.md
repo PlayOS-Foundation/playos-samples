@@ -13,16 +13,19 @@ One `src/main.c` builds for every profile; nothing is forked per target.
 export PLAYOS_SDK=/path/to/playos-tools/sdk
 
 # Device (musl) — shippable artifact
-sdk/scripts/build-device.sh sdk-reference
+"$PLAYOS_SDK/scripts/build-device.sh" sdk-reference
 
 # Desktop (native window)
-sdk/scripts/build-desktop.sh sdk-reference
+"$PLAYOS_SDK/scripts/build-desktop.sh" sdk-reference
 
 # Emulator (device build in QEMU) — needs a built emulator image:
 #   (cd playos-refdistro && make emulator-build)
 PLAYOS_REFDISTRO=/path/to/playos-refdistro \
-    sdk/scripts/build-emulator.sh sdk-reference
+    "$PLAYOS_SDK/scripts/build-emulator.sh" sdk-reference
 ```
+
+See `playos-tools/docs/sdk.md` for SDK layout, profiles, the compatibility matrix and
+commands; `playos-tools/README.md` is the SDK entry point.
 
 ## API surface exercised
 
@@ -38,16 +41,19 @@ PLAYOS_REFDISTRO=/path/to/playos-refdistro \
 Nothing touches `/run/playos`, DRM/KMS, or compositor internals — the public
 `libplayos` API only.
 
-## Per-profile validation (2026-09-22)
+## Per-profile validation (2026-12-26)
+
+Builds re-run on the host against the exported SDK (`libplayos` 0.7.0, S84+ stack);
+see the notes below for the earlier emulator run.
 
 | Profile | Build | Run | Evidence |
 |---|---|---|---|
-| `device` | **OK** — musl, `ld-musl-x86_64.so.1`, via the SDK toolchain | not run on an Ally in this session | `file bin/game` shows the musl interpreter |
-| `desktop` | **OK** — glibc x86-64, links the SDK's desktop `libraylib.so.6` + `libplayos.so.0` | deferred: no `DISPLAY`/`WAYLAND_DISPLAY` in this session | build output in the table row above |
-| `emulator` | **OK** — same musl artifact | **PASS** | see below |
+| `device` | **OK** — musl, `ld-musl-x86_64.so.1`, NEEDED `libplayos.so.0` + `libraylib.so.600` (ES3) | not re-run on an Ally in this session | `file`/`readelf -d` on the built `bin/game` |
+| `desktop` | **OK** — glibc x86-64, NEEDED `libplayos.so.0` + `libraylib.so.600` from `sdk/frameworks/raylib/desktop/lib` + `sdk/desktop/install/lib` | deferred: no `DISPLAY`/`WAYLAND_DISPLAY` in this session | build output (see above) |
+| `emulator` | **OK** — same musl artifact (not rebuilt in S90) | **PASS** (2026-09-22, last recorded run) | see below |
 
 `emulator` (the device artifact booted in the minimal PlayOS QEMU image with
-`playos.autostart=com.playos.sdk-reference`):
+`playos.autostart=com.playos.sdk-reference`; recorded 2026-09-22, not re-run in S90):
 
 - init: `autostart requested - launching game com.playos.sdk-reference` →
   `spawning game: … (/data/games/com.playos.sdk-reference/bin/game)`, under the
