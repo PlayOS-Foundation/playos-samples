@@ -22,6 +22,10 @@ export PLAYOS_SDK=/path/to/playos-tools/sdk
 #   (cd playos-refdistro && make emulator-build)
 PLAYOS_REFDISTRO=/path/to/playos-refdistro \
     "$PLAYOS_SDK/scripts/build-emulator.sh" sdk-reference
+
+# Contract checks and test report (Sprint 122; read-only check, then builds):
+"$PLAYOS_SDK/bin/playos" check sdk-reference --json
+"$PLAYOS_SDK/bin/playos" test sdk-reference --report report.json
 ```
 
 See `playos-tools/docs/sdk.md` for SDK layout, profiles, the compatibility matrix and
@@ -72,6 +76,6 @@ QEMU image):
 - **The desktop window needs a display** (or `xvfb-run` for a bounded headless smoke); the
   PlayOS desktop shim stubs lifecycle/storage/input. A device build/run is the hardware
   evidence; see `docs/cookbook.md` and `docs/quickstart.md`.
-- **Code entry points**: `sdk/bin/playos` CLI (`new`/`validate`/`build`/`run`/`deploy`/
-  `logs`/`test`/`pkg`) and the underlying `sdk/scripts/build-*.sh`; see
+- **Code entry points**: `sdk/bin/playos` CLI (`new`/`validate`/`check`/`build`/`run`/
+  `deploy`/`logs`/`test`/`ci init`/`pkg`) and the underlying `sdk/scripts/build-*.sh`; see
   `playos-tools/docs/sdk.md`, `docs/cookbook.md`, `docs/api-reference.md`.
