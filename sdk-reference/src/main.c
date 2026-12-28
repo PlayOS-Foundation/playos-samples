@@ -24,7 +24,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define REFERENCE_VERSION "1.0.0"
+#define REFERENCE_VERSION "1.0.2"
 #define SESSION_FILE      "sessions.txt"
 
 typedef struct {

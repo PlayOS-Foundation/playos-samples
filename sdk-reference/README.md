@@ -61,7 +61,7 @@ QEMU image):
 
 - init: autostart requested → spawning `com.playos.sdk-reference/bin/game` under the
   Sprint 12 sandbox.
-- game: `sdk-reference 1.0.0 starting (libplayos 1, os unknown)`; saves path per profile;
+- game: `sdk-reference 1.0.2 starting (libplayos 1, os unknown)`; saves path per profile;
   raylib `Platform backend: PLAYOS (Wayland + EGL/GLES2)`; lifecycle `FOREGROUND`.
 - runner: `[ok] device artifact passed manifest/exec/sandbox checks` and
   `[ok] compositor rendered the game (1 commits/s)` → **emulator run PASSED**.

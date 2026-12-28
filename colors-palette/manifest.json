@@ -1,7 +1,7 @@
 {
   "id": "com.playos.sample-colors-palette",
   "name": "Colors Palette",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "executable": "bin/game",
   "api_version": 1,
   "graphics": "gles3",

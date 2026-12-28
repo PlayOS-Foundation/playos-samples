@@ -1,7 +1,7 @@
 {
   "id": "com.playos.sdk-reference",
   "name": "SDK Reference",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "executable": "bin/game",
   "api_version": 1,
   "graphics": "gles3",
