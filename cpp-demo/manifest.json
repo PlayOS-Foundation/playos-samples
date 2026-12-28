@@ -1,0 +1,13 @@
+{
+  "id": "com.playos.sample-cpp-demo",
+  "name": "C++ Raylib Demo",
+  "version": "1.0.0",
+  "executable": "bin/game",
+  "api_version": 1,
+  "graphics": "gles3",
+  "architecture": "x86_64",
+  "controllers": true,
+  "network": false,
+  "description": "C++17 + Raylib 6.0 sample demonstrating the public libplayos C ABI from C++ (ES3 default or gl43 variant).",
+  "icon": "assets/icon.png"
+}

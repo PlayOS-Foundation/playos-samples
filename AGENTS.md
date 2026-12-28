@@ -1,6 +1,6 @@
 # AGENTS.md — playos-samples
 
-> **Implementation status:** 🟢 20 samples — 16 Raylib apps using `libplayos`, two raw Wayland/EGL/Vulkan WSI reference clients (`gl-wsi-demo`, `vulkan-wsi-demo`, device/emulator profiles, no raylib), plus `cloud-demo` (Sprint 112 raw libplayos cloud services reference) and `galaga-psp` (local-only, gitignored, not a release artifact). `sdk-reference` is the canonical one-source/three-profiles example; `osk-demo` and `touch-demo` cover the S17 OSK/touch extensions and now ship a `CMakeLists.txt` like the rest (the image package still compiles them directly). Every shipped sample ships a `manifest.json` with `api_version: 1`. The SDK's richer copyable `raylib-2d-starter` template and developer docs live in `playos-tools` (`docs/cookbook.md`, `docs/api-reference.md`, S95).
+> **Implementation status:** 🟢 21 samples — 17 Raylib/C++ apps using `libplayos`, two raw Wayland/EGL/Vulkan WSI reference clients (`gl-wsi-demo`, `vulkan-wsi-demo`, device/emulator profiles, no raylib), plus `cloud-demo` (Sprint 112 raw libplayos cloud services reference) and `galaga-psp` (local-only, gitignored, not a release artifact). `sdk-reference` is the canonical one-source/three-profiles example; `osk-demo` and `touch-demo` cover the S17 OSK/touch extensions and now ship a `CMakeLists.txt` like the rest (the image package still compiles them directly). Every shipped sample ships a `manifest.json` with `api_version: 1`. The SDK's richer copyable `raylib-2d-starter` template and developer docs live in `playos-tools` (`docs/cookbook.md`, `docs/api-reference.md`, S95).
 
 ## What this repository is
 
@@ -33,6 +33,7 @@ Example games and applications for PlayOS, demonstrating correct use of `libplay
 | `audio-module` | `.xm` module playback with visualizer (raylib audio) |
 | `metracker` | Tracker player: `.xm`/`.mod` playback, pattern grid, channel meters, scope/spectrum/waterfall at native 1080p |
 | `cloud-demo` | PlayOSUniverse leaderboards/achievements reference: manifest definitions, local-first offline queue, `playos_cloud.h` calls |
+| `cpp-demo` | C++17 + Raylib 6.0 reference (`PLAYOS_RAYLIB_VARIANT=es3\|gl43`) proving the public libplayos C ABI from C++ |
 | `osk-demo` | Raises the system OSK via `playos_input_request_text()` and echoes committed text |
 | `touch-demo` | Draws/logs touch contacts via `playos_input_get_touch_state()` |
 | `gl-wsi-demo` | Raw Wayland + EGL reference client: GLES3 default or desktop GL 4.6 core (`PLAYOS_GL_API=gl46`); no raylib |
