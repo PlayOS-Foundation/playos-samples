@@ -1,6 +1,6 @@
 # AGENTS.md — playos-samples
 
-> **Implementation status:** 🟢 20 samples — 16 Raylib apps using `libplayos`, two raw Wayland/EGL/Vulkan WSI reference clients (`gl-wsi-demo`, `vulkan-wsi-demo`, device/emulator profiles, no raylib), plus `cloud-demo` (Sprint 112 raw libplayos cloud services reference) and `galaga-psp` (local-only, gitignored, not a release artifact). `sdk-reference` is the canonical one-source/three-profiles example; `osk-demo` and `touch-demo` cover the S17 OSK/touch extensions and now ship a `CMakeLists.txt` like the rest (the image package still compiles them directly). Every sample ships a `manifest.json` with `api_version: 1`.
+> **Implementation status:** 🟢 20 samples — 16 Raylib apps using `libplayos`, two raw Wayland/EGL/Vulkan WSI reference clients (`gl-wsi-demo`, `vulkan-wsi-demo`, device/emulator profiles, no raylib), plus `cloud-demo` (Sprint 112 raw libplayos cloud services reference) and `galaga-psp` (local-only, gitignored, not a release artifact). `sdk-reference` is the canonical one-source/three-profiles example; `osk-demo` and `touch-demo` cover the S17 OSK/touch extensions and now ship a `CMakeLists.txt` like the rest (the image package still compiles them directly). Every shipped sample ships a `manifest.json` with `api_version: 1`. The SDK's richer copyable `raylib-2d-starter` template and developer docs live in `playos-tools` (`docs/cookbook.md`, `docs/api-reference.md`, S95).
 
 ## What this repository is
 

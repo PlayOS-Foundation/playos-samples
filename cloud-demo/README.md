@@ -1,7 +1,7 @@
 # cloud-demo
 
 Reference for the PlayOSUniverse cloud services (Sprint 112; built against `libplayos`
-0.7.0 / `PLAYOS_API_VERSION 1`; last verified 2026-12-25): leaderboard submissions
+0.9.0 / `PLAYOS_API_VERSION 1`; last verified 2026-12-28): leaderboard submissions
 (`playos_leaderboard_submit`, `playos_leaderboard_get`) and achievements
 (`playos_achievement_progress`, `playos_achievement_unlock`, `playos_achievement_list`).
 
@@ -32,4 +32,6 @@ cp manifest.json "$XDG_DATA_HOME/playos/games/com.example.cloud-demo/"
 
 On the device, install the sample under `/data/games/com.example.cloud-demo` (or launch
 with `playos.autostart=com.example.cloud-demo`); the account daemon supplies tickets when
-the active profile is linked and the calls fall back locally otherwise.
+the active profile is linked and the calls fall back locally otherwise. See
+`playos-tools/docs/cloud-services.md` and `docs/cookbook.md` for the current API and
+offline/local-first contract.

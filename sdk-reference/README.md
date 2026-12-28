@@ -41,42 +41,37 @@ commands; `playos-tools/README.md` is the SDK entry point.
 Nothing touches `/run/playos`, DRM/KMS, or compositor internals — the public
 `libplayos` API only.
 
-## Per-profile validation (2026-12-26)
+## Per-profile validation (2026-12-28)
 
-Builds re-run on the host against the exported SDK (`libplayos` 0.7.0, S84+ stack);
-see the notes below for the earlier emulator run.
+Builds/run re-verified on the host against the current exported SDK (`libplayos` 0.9.0,
+`PLAYOS_API_VERSION 1`, S84+ stack; S95 readiness check).
 
 | Profile | Build | Run | Evidence |
 |---|---|---|---|
-| `device` | **OK** — musl, `ld-musl-x86_64.so.1`, NEEDED `libplayos.so.0` + `libraylib.so.600` (ES3) | not re-run on an Ally in this session | `file`/`readelf -d` on the built `bin/game` |
-| `desktop` | **OK** — glibc x86-64, NEEDED `libplayos.so.0` + `libraylib.so.600` from `sdk/frameworks/raylib/desktop/lib` + `sdk/desktop/install/lib` | deferred: no `DISPLAY`/`WAYLAND_DISPLAY` in this session | build output (see above) |
-| `emulator` | **OK** — same musl artifact (not rebuilt in S90) | **PASS** (2026-09-22, last recorded run) | see below |
+| `device` | **OK** — musl, `ld-musl-x86_64.so.1`, NEEDED `libplayos.so.0` + `libraylib.so.600` (ES3) | not re-run on an Ally in this session | `file`/`readelf -d` on `/tmp/s95-sdkref-dev/bin/game` |
+| `desktop` | **OK** — glibc x86-64, host SDK libplayos shim + desktop raylib framework | **started under Xvfb** (raylib/OpenGL/font initialized; timeout-killed after 8 s) | `xvfb-run -a` smoke log, 2026-12-28 |
+| `emulator` | **OK** — device musl build + emulator script | **PASS** (2026-12-28) | `build-emulator.sh ../playos-samples/sdk-reference` → `emulator run PASSED`; game spawned and compositor rendered |
 
-`emulator` (the device artifact booted in the minimal PlayOS QEMU image with
-`playos.autostart=com.playos.sdk-reference`; recorded 2026-09-22, not re-run in S90):
+`emulator` run on 2026-12-28 (`playos.autostart=com.playos.sdk-reference`; minimal PlayOS
+QEMU image):
 
-- init: `autostart requested - launching game com.playos.sdk-reference` →
-  `spawning game: … (/data/games/com.playos.sdk-reference/bin/game)`, under the
+- init: autostart requested → spawning `com.playos.sdk-reference/bin/game` under the
   Sprint 12 sandbox.
-- game: `sdk-reference 1.0.0 starting (libplayos 1, os unknown)`;
-  `saves at /data/saves/com.playos.sdk-reference (0 previous run(s), 473092096 bytes free)`;
-  raylib `Platform backend: PLAYOS (Wayland + EGL/GLES2)`,
-  `DISPLAY: Device initialized successfully` (Mesa softpipe, GLES 3.1);
-  lifecycle `event: FOREGROUND`.
-- compositor: `game surface added to scene (role 3)`, `fps shell=0 game=1`.
-- the runner exits 0 with all three checks `[ok]`.
+- game: `sdk-reference 1.0.0 starting (libplayos 1, os unknown)`; saves path per profile;
+  raylib `Platform backend: PLAYOS (Wayland + EGL/GLES2)`; lifecycle `FOREGROUND`.
+- runner: `[ok] device artifact passed manifest/exec/sandbox checks` and
+  `[ok] compositor rendered the game (1 commits/s)` → **emulator run PASSED**.
 
 ## Notes
 
-- **`os unknown` on the emulator** is what `playos_system_os_version()` returns
-  in that minimal image; the HUD prints it verbatim. The API call itself works.
-- **The run counter is not visible in the emulator run** because QEMU is killed
-  on the timeout, so no `SUSPEND`/`TERMINATE` arrives and the save is never
-  written. The storage read path (`0 previous run(s)`, free bytes) is exercised.
-- **The desktop window needs a display and (for Wayland) a Wayland-capable
-  desktop raylib.** `export-sdk.sh` warns when GLFW built X11-only because
-  `libdecor-0-dev` is missing; `apt install libdecor-0-dev libxkbcommon-dev
-  wayland-protocols` fixes it.
-- **B exits this sample** so a tester can leave it with only a controller. B is
-  not a reserved key; a real game may use it however it likes — quitting is the
-  shell overlay's Quit Game (`PLAYOS_LIFECYCLE_TERMINATE`).
+- **`os unknown` on the emulator** is what `playos_system_os_version()` returns in that
+  minimal image; the HUD prints it verbatim. The API call itself works.
+- **The run counter is not visible in the emulator run** because QEMU is killed on the
+  timeout, so no `SUSPEND`/`TERMINATE` arrives and the save is never written; storage read
+  paths (`0 previous run(s)`, free bytes) are exercised.
+- **The desktop window needs a display** (or `xvfb-run` for a bounded headless smoke); the
+  PlayOS desktop shim stubs lifecycle/storage/input. A device build/run is the hardware
+  evidence; see `docs/cookbook.md` and `docs/quickstart.md`.
+- **Code entry points**: `sdk/bin/playos` CLI (`new`/`validate`/`build`/`run`/`deploy`/
+  `logs`/`test`/`pkg`) and the underlying `sdk/scripts/build-*.sh`; see
+  `playos-tools/docs/sdk.md`, `docs/cookbook.md`, `docs/api-reference.md`.
