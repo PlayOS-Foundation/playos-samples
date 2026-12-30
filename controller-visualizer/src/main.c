@@ -26,7 +26,9 @@
 
 #include "raylib.h"
 
+#include <errno.h>
 #include <stdbool.h>
+#include <string.h>
 
 #define TAG "controller-visualizer"
 
@@ -39,16 +41,38 @@ handle_lifecycle(PlayOSLifecycleEvent ev, bool *running, bool *suspended)
     switch (ev) {
     case PLAYOS_LIFECYCLE_TERMINATE:
         PLAYOS_LOG_I(TAG, "lifecycle: terminate");
+        (void)playos_input_stop_rumble();
         *running = false;
         break;
     case PLAYOS_LIFECYCLE_BACKGROUND:
     case PLAYOS_LIFECYCLE_SUSPEND:
+        (void)playos_input_stop_rumble();
         *suspended = true;
         break;
     case PLAYOS_LIFECYCLE_FOREGROUND:
     case PLAYOS_LIFECYCLE_RESUME:
         *suspended = false;
         break;
+    }
+}
+
+/* Human-readable result for the last bounded rumble pulse request. */
+static const char *
+rumble_result_text(int rc)
+{
+    switch (rc) {
+    case 0:
+        return "ok (250 ms pulse)";
+    case -ENOTSUP:
+        return "-ENOTSUP (haptics unsupported)";
+    case -ENODEV:
+        return "-ENODEV (no controller)";
+    case -EINVAL:
+        return "-EINVAL";
+    case -EIO:
+        return "-EIO";
+    default:
+        return "error";
     }
 }
 
@@ -194,6 +218,15 @@ int main(void)
     bool running   = true;
     bool suspended = false;
 
+    PlayOSControllerInfo cinfo;
+    memset(&cinfo, 0, sizeof(cinfo));
+    bool     haptics_ok  = false;
+    bool     have_rumble = false;
+    int      last_rumble_rc = 0;
+    uint32_t last_gen    = 0;
+    bool     polled      = false;
+    double   next_poll   = 0.0;
+
     while (running) {
         /* ── Lifecycle (required: the only reliable exit path) ── */
         PlayOSLifecycleEvent ev;
@@ -215,9 +248,36 @@ int main(void)
         if (!running) break;
         if (suspended) continue;   /* just backgrounded — block above */
 
+        /* ── Controller identity / hotplug / haptics (≤1 Hz) ── */
+        if (GetTime() >= next_poll) {
+            next_poll = GetTime() + 1.0;
+            (void)playos_input_get_controller_info(&cinfo);
+            haptics_ok = playos_input_haptics_supported() != 0;
+            if (!polled || cinfo.generation != last_gen) {
+                PLAYOS_LOG_I(TAG,
+                    "controller: gen=%u connected=%d id=%s name=%s caps=0x%x haptics=%d",
+                    (unsigned)cinfo.generation, cinfo.connected,
+                    cinfo.id[0] ? cinfo.id : "-",
+                    cinfo.name[0] ? cinfo.name : "-",
+                    (unsigned)cinfo.capabilities, haptics_ok ? 1 : 0);
+                last_gen = cinfo.generation;
+                polled = true;
+            }
+        }
+
         /* ── Controller state (raylib native gamepad API) ── */
         const int gamepad = 0;   /* PlayOS exposes a single logical controller */
         const bool connected = IsGamepadAvailable(gamepad);
+
+        /* A/SOUTH press edge: bounded rumble pulse through libplayos directly.
+         * Raylib's SetGamepadVibration() is a no-op on the PlayOS backend. */
+        if (connected &&
+            IsGamepadButtonPressed(gamepad, GAMEPAD_BUTTON_RIGHT_FACE_DOWN)) {
+            last_rumble_rc = playos_input_set_rumble(0.4f, 0.8f, 250);
+            have_rumble = true;
+            PLAYOS_LOG_I(TAG, "rumble: set(0.4, 0.8, 250) -> %d",
+                         last_rumble_rc);
+        }
 
         const float lx = apply_deadzone(GetGamepadAxisMovement(gamepad, GAMEPAD_AXIS_LEFT_X));
         const float ly = apply_deadzone(GetGamepadAxisMovement(gamepad, GAMEPAD_AXIS_LEFT_Y));
@@ -236,6 +296,28 @@ int main(void)
         DrawText(connected ? TextFormat("%s connected", GetGamepadName(gamepad))
                            : "No controller connected",
                  44, 70, 18, connected ? kDimLabel : (Color){ 236, 94, 106, 255 });
+
+        DrawText(TextFormat("controller: %s   id=%s   gen=%u",
+                            cinfo.connected && cinfo.name[0] ? cinfo.name : "(none)",
+                            cinfo.connected && cinfo.id[0] ? cinfo.id : "-",
+                            (unsigned)cinfo.generation),
+                 44, 100, 18, kDimLabel);
+        DrawText(TextFormat("capabilities: 0x%x   haptics: %s",
+                            (unsigned)cinfo.capabilities,
+                            haptics_ok ? "supported"
+                                       : (cinfo.connected ? "unsupported"
+                                                          : "no controller")),
+                 44, 124, 18, haptics_ok ? kLabel : kDimLabel);
+        if (!haptics_ok) {
+            DrawText("haptics unsupported — rumble test unavailable",
+                     44, 148, 18, kDimLabel);
+        } else if (have_rumble) {
+            DrawText(TextFormat("A: rumble test (250 ms) — last: %s",
+                                rumble_result_text(last_rumble_rc)),
+                     44, 148, 18, kDimLabel);
+        } else {
+            DrawText("A: rumble test (250 ms)", 44, 148, 18, kDimLabel);
+        }
 
         /* Pad body — centered on the compositor surface. */
         DrawRectangleRounded((Rectangle){ (float)pad_x, (float)pad_y, (float)pad_w, (float)pad_h },

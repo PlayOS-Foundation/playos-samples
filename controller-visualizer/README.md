@@ -6,15 +6,30 @@ player actuates it — a PlayOS port of raylib's
 example.
 
 This demonstrates the intended engine split on PlayOS: **Raylib owns
-rendering and gamepad input**, while **libplayos owns lifecycle**. The PlayOS
-raylib backend feeds raylib's native gamepad API (`IsGamepadAvailable`,
-`IsGamepadButtonDown`, `GetGamepadAxisMovement`) from libplayos'
-hardware-agnostic logical controller API, so the sample uses the standard
-raylib gamepad API exactly like upstream `core_input_gamepad`. It drops
-gamepad enumeration, vibration, keyboard, and mouse handling (PlayOS exposes
-a single logical controller). The gamepad itself is drawn programmatically
-(no texture assets), and trigger axes — raylib's `[-1,1]` (rest = -1) — are
-remapped to `[0,1]` (rest = 0) for the trigger bars.
+rendering and gamepad input**, while **libplayos owns lifecycle, controller
+identity/hotplug and haptics** (Sprint 124). The PlayOS raylib backend feeds
+raylib's native gamepad API (`IsGamepadAvailable`, `IsGamepadButtonDown`,
+`GetGamepadAxisMovement`) from libplayos' hardware-agnostic logical controller
+API, so the sample uses the standard raylib gamepad API exactly like upstream
+`core_input_gamepad`. It drops gamepad enumeration, keyboard, and mouse
+handling (PlayOS exposes a single logical controller). The gamepad itself is
+drawn programmatically (no texture assets), and trigger axes — raylib's
+`[-1,1]` (rest = -1) — are remapped to `[0,1]` (rest = 0) for the trigger bars.
+
+Controller identity/hotplug and haptics are shown directly through libplayos
+because raylib's `SetGamepadVibration()` is a no-op on the PlayOS backend and
+`playos_sdl` has no rumble callback:
+
+- `playos_input_get_controller_info()` (polled at ≤1 Hz) shows the connected
+  controller's id/name, capability bitmask and hotplug generation; a generation
+  change is logged.
+- `playos_input_haptics_supported()` shows whether bounded rumble is available
+  (desktop/stub builds show `haptics unsupported` cleanly).
+- Pressing **A / SOUTH** requests `playos_input_set_rumble(0.4f, 0.8f, 250)`
+  and displays the result (`ok`, `-ENOTSUP`, `-ENODEV`, `-EINVAL`, `-EIO`).
+- `playos_input_stop_rumble()` is called on `BACKGROUND`, `SUSPEND` and
+  `TERMINATE` (libplayos also stops rumble internally on those lifecycle
+  events).
 
 The main loop exits through `playos_lifecycle_poll()` (TERMINATE); the B
 button is also wired as an in-game quit.
@@ -47,6 +62,9 @@ libplayos:
 
 - `playos_lifecycle_poll()`, `playos_lifecycle_wait()`
   (TERMINATE / BACKGROUND / FOREGROUND / SUSPEND / RESUME)
+- `playos_input_get_controller_info()` — controller id/name/capabilities/generation
+- `playos_input_haptics_supported()` — haptics availability
+- `playos_input_set_rumble()`, `playos_input_stop_rumble()` — bounded pulse (S124)
 - `playos_log()` (via `PLAYOS_LOG_*` macros)
 
 ## Build

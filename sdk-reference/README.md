@@ -50,7 +50,7 @@ Nothing touches `/run/playos`, DRM/KMS, or compositor internals — the public
 ## Per-profile validation (2026-12-30)
 
 Builds/run re-verified on the host and ROG Ally against the refreshed exported SDK
-(`libplayos` 0.10.0, `PLAYOS_API_VERSION 1` / minor 10, S125).
+(`libplayos` 0.11.0, `PLAYOS_API_VERSION 1` / minor 11, S124/S125; S125 evidence below was captured on 0.10.0).
 
 | Profile | Build | Run | Evidence |
 |---|---|---|---|
