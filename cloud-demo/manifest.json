@@ -1,14 +1,14 @@
 {
   "id": "com.example.cloud-demo",
   "name": "Cloud Demo",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "executable": "bin/game",
   "api_version": 1,
   "graphics": "none",
   "architecture": "x86_64",
   "controllers": false,
   "network": true,
-  "description": "PlayOSUniverse leaderboard/achievement reference using libplayos cloud services with local-first offline fallback.",
+  "description": "PlayOSUniverse leaderboard, achievement and versioned cloud-save reference using libplayos cloud services with local-first offline fallback.",
   "icon": "assets/icon.png",
   "leaderboards": [
     {

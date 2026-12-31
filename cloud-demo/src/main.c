@@ -1,8 +1,9 @@
 /*
- * cloud-demo — Sprint 112 reference for playos_cloud.h.
+ * cloud-demo — Sprint 112/127 reference for playos_cloud.h.
  *
  * Local-first: every call records the game's saves/.playos/cloud state first and
  * returns offline JSON when unlinked/offline; the next online call syncs it.
+ * Sprint 127 adds a versioned cloud save slot demo (upload/list/download/delete/sync).
  */
 #include <playos/playos.h>
 
@@ -49,6 +50,28 @@ int main(void)
     out = NULL;
     rc = playos_achievement_list(&out, &len);
     show("achievements", rc, out);
+
+    /* Sprint 127: local-first versioned cloud save slot. */
+    static const char save_payload[] = "demo-save-v1";
+    out = NULL;
+    rc = playos_cloud_save_upload("autosave", save_payload,
+                                  sizeof(save_payload) - 1, &out, &len);
+    show("save upload autosave", rc, out);
+
+    out = NULL;
+    rc = playos_cloud_save_list("auto", &out, &len);
+    show("save list auto*", rc, out);
+
+    out = NULL;
+    rc = playos_cloud_save_download("autosave", &out, &len);
+    show("save download autosave", rc, out);
+
+    out = NULL;
+    rc = playos_cloud_save_sync(&out, &len);
+    show("save sync", rc, out);
+
+    printf("[cloud-demo] save delete autosave: %d\n",
+           playos_cloud_save_delete("autosave"));
 
     fflush(stdout);
     return 0;

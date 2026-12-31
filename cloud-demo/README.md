@@ -1,15 +1,23 @@
 # cloud-demo
 
-Reference for the PlayOSUniverse cloud services (Sprint 112; built against `libplayos`
-0.11.0 / `PLAYOS_API_VERSION 1`; last verified 2026-12-30): leaderboard submissions
-(`playos_leaderboard_submit`, `playos_leaderboard_get`) and achievements
-(`playos_achievement_progress`, `playos_achievement_unlock`, `playos_achievement_list`).
+Reference for the PlayOSUniverse cloud services (Sprint 112 + Sprint 127; built against
+`libplayos` 0.12.0 / `PLAYOS_API_VERSION 1`; last verified 2026-12-31):
+
+- leaderboards (`playos_leaderboard_submit`, `playos_leaderboard_get`) and achievements
+  (`playos_achievement_progress`, `playos_achievement_unlock`, `playos_achievement_list`);
+- versioned cloud saves (`playos_cloud_save_upload`, `playos_cloud_save_list`,
+  `playos_cloud_save_download`, `playos_cloud_save_delete`, `playos_cloud_save_sync`):
+  uploads the `autosave` slot (payload `demo-save-v1`, local-first under
+  `saves/.playos/cloud/saves/`), lists with prefix `auto`, downloads it back, flushes the
+  queue with `sync` and deletes it. A stale `base_version` returns `-EEXIST` with conflict
+  JSON while keeping the local payload; offline/unlinked calls return queued/offline JSON.
 
 The manifest declares two boards (`high`, higher wins; `fast`, lower wins) and two
-achievements. All calls are local-first: state is written atomically under
-`saves/.playos/cloud/` and returned as offline JSON when unlinked; the next online call
-syncs the pending score/achievement using a daemon-issued ticket. No credentials or
-cloud origin are visible to the game.
+achievements (no manifest schema change is needed for save slots). All calls are
+local-first: state is written atomically under `saves/.playos/cloud/` and returned as
+offline JSON when unlinked; the next online call syncs pending state using a
+daemon-issued ticket (`service="saves"` for save slots). No credentials or cloud origin
+are visible to the game.
 
 ## Build
 
@@ -30,8 +38,9 @@ cp manifest.json "$XDG_DATA_HOME/playos/games/com.example.cloud-demo/"
 ./build-desktop/bin/game
 ```
 
-On the device, install the sample under `/data/games/com.example.cloud-demo` (or launch
-with `playos.autostart=com.example.cloud-demo`); the account daemon supplies tickets when
+On the device, deploy it with `playos deploy ../playos-samples/cloud-demo --host <ally>`
+(it is not built into the image `playos-samples` package) and launch
+`com.example.cloud-demo`; the account daemon supplies tickets when
 the active profile is linked and the calls fall back locally otherwise. See
 `playos-tools/docs/cloud-services.md` and `docs/cookbook.md` for the current API and
 offline/local-first contract.

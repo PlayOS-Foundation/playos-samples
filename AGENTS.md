@@ -32,7 +32,7 @@ Example games and applications for PlayOS, demonstrating correct use of `libplay
 | `audio-sine` | Audio-device state probe (sine playback placeholder) |
 | `audio-module` | `.xm` module playback with visualizer (raylib audio) |
 | `metracker` | Tracker player: `.xm`/`.mod` playback, pattern grid, channel meters, scope/spectrum/waterfall at native 1080p |
-| `cloud-demo` | PlayOSUniverse leaderboards/achievements reference: manifest definitions, local-first offline queue, `playos_cloud.h` calls |
+| `cloud-demo` | PlayOSUniverse leaderboards/achievements/cloud-saves reference: manifest definitions, local-first offline queue, versioned save slot (`playos_cloud_save_*`), `playos_cloud.h` calls |
 | `cpp-demo` | C++17 + Raylib 6.0 reference (`PLAYOS_RAYLIB_VARIANT=es3\|gl43`) proving the public libplayos C ABI from C++ |
 | `osk-demo` | Raises the system OSK via `playos_input_request_text()` and echoes committed text |
 | `touch-demo` | Draws/logs touch contacts via `playos_input_get_touch_state()` |
