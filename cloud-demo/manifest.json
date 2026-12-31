@@ -39,7 +39,8 @@
       "id": "first-run",
       "name": "First run",
       "description": "Finish your first run",
-      "points": 10
+      "points": 10,
+      "target": 1
     },
     {
       "id": "score-100",
