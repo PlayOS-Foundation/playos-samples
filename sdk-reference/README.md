@@ -1,8 +1,8 @@
 # PlayOS SDK Reference
 
 A minimal PlayOS game built **entirely with the PlayOS SDK** — no Buildroot tree,
-no component sources. It is the sample used to validate the three SDK build
-profiles (`device`, `desktop`, `emulator`) and to show what a third-party game
+no component sources. It is the sample used to validate the four SDK build
+profiles (`device`, `desktop`, `emulator`, `session`) and to show what a third-party game
 looks like.
 
 One `src/main.c` builds for every profile; nothing is forked per target.
@@ -75,6 +75,14 @@ minimal PlayOS QEMU image):
   raylib `Platform backend: PLAYOS (Wayland + EGL/GLES2)`; lifecycle `FOREGROUND`.
 - runner: `[ok] device artifact passed manifest/exec/sandbox checks` and
   `[ok] compositor rendered the game (1 commits/s)` → **emulator run PASSED**.
+
+## Assets and localization
+
+- `assets/icon.png` — square PNG icon referenced by the manifest.
+- `assets/locales/en.json` — minimal flat locale file (`{"key": "text"}`) following the
+  `assets/locales/<locale>.json` convention (`en.json` is the required baseline).
+- Validate all content with `"$PLAYOS_SDK/bin/playos" asset check .` (schema
+  `playos-asset-check-v1`; see `playos-tools/docs/assets.md`).
 
 ## Notes
 
