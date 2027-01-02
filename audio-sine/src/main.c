@@ -61,6 +61,45 @@ fill_sine(int16_t *samples, int frames, double *phase)
     }
 }
 
+/* Reopen the audio device after s2idle: the kernel resets the HDA/CS35L41
+ * hardware on wake, so an existing stream no longer produces sound. */
+static void
+reopen_audio(AudioStream *stream, bool *audio_ready, bool *stream_ok,
+             int16_t *chunk, double *phase, bool *playing)
+{
+    if (*audio_ready) {
+        if (*stream_ok) {
+            StopAudioStream(*stream);
+            UnloadAudioStream(*stream);
+        }
+        CloseAudioDevice();
+    }
+    *stream = (AudioStream){ 0 };
+    *audio_ready = false;
+    *stream_ok = false;
+
+    InitAudioDevice();
+    *audio_ready = IsAudioDeviceReady();
+    if (!*audio_ready) {
+        PLAYOS_LOG_W(TAG, "audio device unavailable after resume");
+        return;
+    }
+    *stream = LoadAudioStream(SAMPLE_RATE, BITS_PER_SAMPLE, CHANNELS);
+    if (!IsAudioStreamValid(*stream)) {
+        PLAYOS_LOG_W(TAG, "failed to recreate audio stream");
+        return;
+    }
+    SetAudioStreamVolume(*stream, 1.0f);
+    if (chunk) {
+        fill_sine(chunk, CHUNK_FRAMES, phase);
+        UpdateAudioStream(*stream, chunk, CHUNK_FRAMES);
+        PlayAudioStream(*stream);
+        *stream_ok = true;
+    }
+    *playing = *stream_ok;
+    PLAYOS_LOG_I(TAG, "audio device reopened after resume");
+}
+
 /* Apply a single lifecycle event to the run/suspend state, pausing or
  * resuming the audio stream to match. */
 static void
@@ -98,7 +137,7 @@ int main(void)
     /* InitAudioDevice() must run before IsAudioDeviceReady() — the latter
      * only returns true once the device has actually been initialized. */
     InitAudioDevice();
-    const bool audio_ready = IsAudioDeviceReady();
+    bool audio_ready = IsAudioDeviceReady();
     if (!audio_ready)
         PLAYOS_LOG_W(TAG, "audio device unavailable — rendering headless");
 
@@ -112,7 +151,7 @@ int main(void)
         }
     }
 
-    const bool stream_ok = audio_ready && IsAudioStreamValid(stream);
+    bool stream_ok = audio_ready && IsAudioStreamValid(stream);
 
     int16_t *chunk = (int16_t *)MemAlloc((size_t)CHUNK_FRAMES * CHANNELS
                                          * sizeof(int16_t));
@@ -141,11 +180,17 @@ int main(void)
             if (playos_lifecycle_wait(&ev, -1) != 1)
                 continue;
             handle_lifecycle(ev, &running, &suspended, playing, stream, &last_ev);
+            if (ev == PLAYOS_LIFECYCLE_RESUME)
+                reopen_audio(&stream, &audio_ready, &stream_ok, chunk, &phase,
+                             &playing);
             continue;
         }
 
         while (playos_lifecycle_poll(&ev) == 1) {
             handle_lifecycle(ev, &running, &suspended, playing, stream, &last_ev);
+            if (ev == PLAYOS_LIFECYCLE_RESUME)
+                reopen_audio(&stream, &audio_ready, &stream_ok, chunk, &phase,
+                             &playing);
             if (!running)
                 break;
         }

@@ -38,7 +38,8 @@ Only `.xm` and `.mod` files are listed.
   info, position, channel meters and visualizers are all available from its
   tracker context. The layout shows the first 4 channels of the module.
 - The audio stream is 44.1 kHz stereo s16; lifecycle BACKGROUND/SUSPEND pauses
-  it and FOREGROUND/RESUME resumes it.
+  it and FOREGROUND resumes it. RESUME after s2idle reopens the audio device
+  (and stream) because the Ally's HDA/CS35L41 hardware resets on wake.
 - With no audio device the tracker still renders and accepts input, showing
   `audio unavailable`.
 

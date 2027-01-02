@@ -1847,6 +1847,43 @@ fb_open_entry(int idx)
     }
 }
 
+/* Reopen the audio device after s2idle: the kernel resets the HDA/CS35L41
+ * hardware on wake, so an already-open PCM stream goes silent. */
+static void
+audio_reopen(void)
+{
+    if (g.audio_ready) {
+        if (g.stream_valid) {
+            StopAudioStream(g.stream);
+            UnloadAudioStream(g.stream);
+        }
+        CloseAudioDevice();
+    }
+    g.stream = (AudioStream){ 0 };
+    g.audio_ready = 0;
+    g.stream_valid = 0;
+    g.stream_paused = 0;
+
+    InitAudioDevice();
+    g.audio_ready = IsAudioDeviceReady() ? 1 : 0;
+    if (!g.audio_ready) {
+        PLAYOS_LOG_W(TAG, "audio device unavailable after resume");
+        return;
+    }
+    SetAudioStreamBufferSizeDefault(AUDIO_CHUNK_FRAMES);
+    g.stream = LoadAudioStream(SAMPLE_RATE, 16, 2);
+    if (IsAudioStreamValid(g.stream)) {
+        g.stream_valid = 1;
+        SetAudioStreamVolume(g.stream, 1.0f);
+    }
+    if (g.stream_valid && g.eng.loaded && g.eng.playing) {
+        audio_push_chunk();
+        audio_push_chunk();
+        PlayAudioStream(g.stream);
+    }
+    PLAYOS_LOG_I(TAG, "audio device reopened after resume");
+}
+
 /* ── Input and lifecycle ────────────────────────────────────────────────── */
 
 static void
@@ -1866,12 +1903,15 @@ handle_lifecycle(PlayOSLifecycleEvent ev, int *running)
         }
         break;
     case PLAYOS_LIFECYCLE_FOREGROUND:
-    case PLAYOS_LIFECYCLE_RESUME:
         g.suspended = 0;
         if (g.stream_valid && g.stream_paused) {
             ResumeAudioStream(g.stream);
             g.stream_paused = 0;
         }
+        break;
+    case PLAYOS_LIFECYCLE_RESUME:
+        g.suspended = 0;
+        audio_reopen();
         break;
     }
 }

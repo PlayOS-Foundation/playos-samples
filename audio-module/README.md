@@ -23,6 +23,9 @@ desktop builds; on device the PlayOS raylib backend never feeds keyboard state.
   `/usr/share/playos/games/<app-id>/` on first boot.
 - Lifecycle drives pause/resume (BACKGROUND/SUSPEND pauses, FOREGROUND/RESUME
   resumes, TERMINATE exits); the raylib backend never feeds `WindowShouldClose()`.
+- On `RESUME` after s2idle the sample closes and reopens the audio device and
+  reloads the module: s2idle resets the Ally's HDA/CS35L41 hardware on wake, so
+  an already-open PCM stream goes silent otherwise.
 - Under QEMU/CI with no audio hardware, `IsAudioDeviceReady()` is false and the
   visualizer still renders with an "audio unavailable" status.
 

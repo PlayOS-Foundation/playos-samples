@@ -65,6 +65,40 @@ lifecycle_name(PlayOSLifecycleEvent ev)
     return "unknown";
 }
 
+/* Reopen the audio device and music stream after s2idle: the kernel resets
+ * the HDA/CS35L41 hardware on wake, so the open stream goes silent. */
+static void
+reopen_music(bool *audio_ready, bool *music_valid, Music *music, bool *paused)
+{
+    if (*audio_ready) {
+        if (*music_valid) {
+            StopMusicStream(*music);
+            UnloadMusicStream(*music);
+        }
+        CloseAudioDevice();
+    }
+    *music = (Music){ 0 };
+    *audio_ready = false;
+    *music_valid = false;
+
+    InitAudioDevice();
+    *audio_ready = IsAudioDeviceReady();
+    if (!*audio_ready) {
+        PLAYOS_LOG_W(TAG, "audio device unavailable after resume");
+        return;
+    }
+    *music = LoadMusicStream("resources/demo.mod");
+    if (!IsMusicValid(*music)) {
+        PLAYOS_LOG_W(TAG, "failed to reload module resources/demo.mod");
+        return;
+    }
+    music->looping = false;
+    *music_valid = true;
+    if (!*paused)
+        PlayMusicStream(*music);
+    PLAYOS_LOG_I(TAG, "audio device reopened after resume");
+}
+
 /* Apply a single lifecycle event: keep the music stream paused while hidden
  * and resume it on return to foreground, honouring any user pause. */
 static void
@@ -100,7 +134,7 @@ int main(void)
     /* InitAudioDevice() must run before IsAudioDeviceReady() — the latter
      * only returns true once the device has actually been initialized. */
     InitAudioDevice();
-    const bool audio_ready = IsAudioDeviceReady();
+    bool audio_ready = IsAudioDeviceReady();
     if (!audio_ready)
         PLAYOS_LOG_W(TAG, "audio device unavailable — rendering headless");
 
@@ -130,7 +164,7 @@ int main(void)
         if (!IsMusicValid(music))
             PLAYOS_LOG_W(TAG, "failed to load module resources/demo.mod");
     }
-    const bool music_valid = audio_ready && IsMusicValid(music);
+    bool music_valid = audio_ready && IsMusicValid(music);
 
     music.looping = false;
     float pitch = 1.0f;
@@ -155,12 +189,16 @@ int main(void)
             if (playos_lifecycle_wait(&ev, -1) != 1)
                 continue;
             handle_lifecycle(ev, &running, &suspended, music_valid, music, user_paused);
+            if (ev == PLAYOS_LIFECYCLE_RESUME)
+                reopen_music(&audio_ready, &music_valid, &music, &user_paused);
             last_ev = ev;
             continue;
         }
 
         while (playos_lifecycle_poll(&ev) == 1) {
             handle_lifecycle(ev, &running, &suspended, music_valid, music, user_paused);
+            if (ev == PLAYOS_LIFECYCLE_RESUME)
+                reopen_music(&audio_ready, &music_valid, &music, &user_paused);
             last_ev = ev;
             if (!running)
                 break;
