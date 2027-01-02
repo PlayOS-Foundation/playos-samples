@@ -19,6 +19,12 @@ This is a watch-only demo; the upstream example has no interaction beyond closin
 - raylib gamepad input (`IsGamepadAvailable`, `IsGamepadButtonPressed`) — the PlayOS raylib backend exposes one logical controller fed from `libplayos`.
 - raylib texture drawing (`LoadTexture`, `DrawTextureEx`, `UnloadTexture`) with three runtime resources under `resources/`.
 
+## Credits
+
+The three `cyberpunk_street_*` parallax layers are by Luis Zuno (ansimuz),
+"Cyberpunk Street Environment", CC BY 3.0 — https://ansimuz.itch.io/cyberpunk-street-environment.
+See `../THIRD_PARTY_NOTICES.md`.
+
 ## Build
 
 ```sh

@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "Plays a continuous 440 Hz stereo sine tone with lifecycle pause/resume.",
   "icon": "assets/icon.png"
 }

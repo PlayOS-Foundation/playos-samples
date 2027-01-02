@@ -25,6 +25,10 @@ The PlayOS raylib backend is OpenGL ES 3.0, so `resources/spotlight.fs` is writt
 - raylib shader API — `LoadShader`, `GetShaderLocation`, `SetShaderValue`, `BeginShaderMode`/`EndShaderMode`, `UnloadShader`.
 - raylib gamepad input — `IsGamepadAvailable`, `IsGamepadButtonPressed`/`_Down`, `GetGamepadAxisMovement`.
 
+## Credits
+
+The `raysan.png` texture is CC0 by @raysan5 via raylib examples; see `../THIRD_PARTY_NOTICES.md`.
+
 ## Build
 
 ```sh

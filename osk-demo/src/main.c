@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 /*
  * PlayOS OSK demo — Sprint 17 T8.
  *

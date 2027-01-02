@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "GPL-2.0-or-later",
   "description": "PlayOS module tracker player: pattern view, channel meters, scope, spectrum and waterfall, with a bundled XM/MOD demo.",
   "icon": "assets/icon.png"
 }

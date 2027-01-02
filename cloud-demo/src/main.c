@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 /*
  * cloud-demo — Sprint 112/127 reference for playos_cloud.h.
  *

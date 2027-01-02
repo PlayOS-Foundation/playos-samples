@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
-  "description": "Streams a FastTracker II (.xm) module through raylib with a pulsing-circle visualizer. A restarts, X pauses, D-pad adjusts pitch, B quits.",
+  "license": "MIT",
+  "description": "Streams a tracker module (demo.mod) through raylib with a pulsing-circle visualizer. A restarts, X pauses, D-pad adjusts pitch, B quits.",
   "icon": "assets/icon.png"
 }

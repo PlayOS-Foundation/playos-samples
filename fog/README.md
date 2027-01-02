@@ -30,6 +30,10 @@ Uniforms `matModel`/`matNormal` are auto-updated by raylib during `DrawModel`; `
 - raylib model/shader API — `LoadModelFromMesh`, `GenMeshTorus/Cube/Sphere`, `LoadShader`, `GetShaderLocation`, `SetShaderValue`, `CreateLight` (rlights), `BeginMode3D`/`EndMode3D`, `DrawModel`, `UpdateCamera`.
 - raylib gamepad input — `IsGamepadAvailable`, `IsGamepadButtonPressed`/`_Down`.
 
+## Credits
+
+The `texel_checker.png` texture is CC0 by @raysan5 via raylib examples; see `../THIRD_PARTY_NOTICES.md`.
+
 ## Build
 
 ```sh

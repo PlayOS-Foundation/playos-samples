@@ -62,15 +62,14 @@ raylib, retained under their WTFPL notices in `vendor/`.
 Bundled modules:
 
 - `resources/mods/demo.mod` — original 3-pattern demo module generated for this
-  sample (no third-party samples or assets).
-- `resources/mods/the_cure_for_sanity.mod` — "THE CURE FOR SANITY" (Protracker
-  M.K. 4-channel MOD, 151 KB), downloaded from The Mod Archive module 90739:
-  `https://modarchive.org/index.php?request=view_player&query=90739`
-  (`https://modarchive.org/data/downloads.php?moduleid=90739`).
-- `resources/mods/axelf.mod` — "datafetch3" / `axelf.mod` (15-sample 4-channel
-  MOD, 113 KB), downloaded from The Mod Archive module 215379:
-  `https://modarchive.org/index.php?request=view_player&query=215379`
-  (`https://modarchive.org/data/downloads.php?moduleid=215379`).
+  sample (no third-party samples or assets; MIT-licensed with the sample).
+  Place your own `.xm`/`.mod` files under `resources/mods/` or the per-profile
+  saves mods folder to play them.
+
+This sample's `src/main.c` is GPL-2.0-or-later (see its SPDX header and
+`metracker/LICENSE`); the vendored `jar_mod.h` (public domain/CC0) and
+`jar_xm.h` (WTFPL) headers are in `vendor/`. The rest of the repository is
+MIT-licensed; see `../THIRD_PARTY_NOTICES.md`.
 
 ## Build
 

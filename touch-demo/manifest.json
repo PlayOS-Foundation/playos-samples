@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "Sprint 17 touch proof: draws a circle under every finger and logs each contact. Touch comes from libplayos (evdev), so it needs no compositor or Wayland involvement.",
   "icon": "assets/icon.png"
 }

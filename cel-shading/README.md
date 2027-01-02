@@ -2,7 +2,7 @@
 
 A PlayOS port of raylib's [`shaders_cel_shading`](https://github.com/raysan5/raylib/blob/master/examples/shaders/shaders_cel_shading.c) example.
 
-A GLB car model (`old_car_new.glb`) is rendered with a per-pixel toon shader: diffuse lighting is quantized into a user-adjustable number of discrete bands, giving the flat "cel" look. An inverted-hull pass renders the model's extruded back faces as a dark silhouette, producing a crisp outline. The camera auto-orbits (CAMERA_ORBITAL), and a directional light spins opposite to it so the banding is obvious as you watch.
+An original PlayOS-generated low-poly car GLB (`playos_car.glb`, MIT) is rendered with a per-pixel toon shader: diffuse lighting is quantized into a user-adjustable number of discrete bands, giving the flat "cel" look. An inverted-hull pass renders the model's extruded back faces as a dark silhouette, producing a crisp outline. The camera auto-orbits (CAMERA_ORBITAL), and a directional light spins opposite to it so the banding is obvious as you watch.
 
 ## Controls
 

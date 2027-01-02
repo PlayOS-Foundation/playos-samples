@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "A fragment-shader spotlight demo: steer a pool of light across a pitch-black star field. Left stick/D-pad moves the spotlight, B quits.",
   "icon": "assets/icon.png"
 }

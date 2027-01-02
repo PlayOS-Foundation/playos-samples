@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "Spawn up to 80,000 textured bunnies and measure renderer throughput. Hold A to spawn, X pauses, LB clears, B quits.",
   "icon": "assets/icon.png"
 }

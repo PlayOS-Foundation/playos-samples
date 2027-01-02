@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "Minimal reference game built entirely with the PlayOS SDK. Exercises the public libplayos API (system, lifecycle, input, storage, logging, power/thermal/display quality) while rendering an animated raylib scene; the same source builds for the device, desktop and emulator profiles.",
   "icon": "assets/icon.png"
 }

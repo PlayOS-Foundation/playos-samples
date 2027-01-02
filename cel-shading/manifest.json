@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "A GLSL ES 3.00 cel (toon) shading demo: a GLB car lit by a spinning directional light and quantized into adjustable toon bands, with an inverted-hull outline pass. A toggles cel, X toggles outline, D-pad up/down steps bands, B quits.",
   "icon": "assets/icon.png"
 }

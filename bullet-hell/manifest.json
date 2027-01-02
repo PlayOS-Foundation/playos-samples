@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "A spinning magic circle sprays a radial fan of bullets. D-pad tunes rows and speed, X/Y tune cooldown, A advances the angle, RB toggles the draw method, LB clears, B quits.",
   "icon": "assets/icon.png"
 }

@@ -126,9 +126,9 @@ int main(void)
 
     Music music = { 0 };
     if (audio_ready) {
-        music = LoadMusicStream("resources/mini1111.xm");
+        music = LoadMusicStream("resources/demo.mod");
         if (!IsMusicValid(music))
-            PLAYOS_LOG_W(TAG, "failed to load module resources/mini1111.xm");
+            PLAYOS_LOG_W(TAG, "failed to load module resources/demo.mod");
     }
     const bool music_valid = audio_ready && IsMusicValid(music);
 

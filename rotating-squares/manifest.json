@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "Raylib sample that renders a field of rotating squares through the shared libraylib PlayOS backend.",
   "icon": "assets/icon.png"
 }

@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "A cyberpunk street scene with three parallax layers scrolling at different speeds. Watch-only demo; B quits.",
   "icon": "assets/icon.png"
 }

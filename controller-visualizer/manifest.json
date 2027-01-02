@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "Raylib sample that renders an on-screen gamepad, lights each control as it is actuated, and demonstrates controller info, hotplug generation and bounded haptics through libplayos.",
   "icon": "assets/icon.png"
 }

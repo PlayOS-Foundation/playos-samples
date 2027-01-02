@@ -106,13 +106,13 @@ main(void)
     camera.projection = CAMERA_PERSPECTIVE;
 
     /* Load the GLB car model (embedded textures). */
-    Model model = LoadModel("resources/old_car_new.glb");
+    Model model = LoadModel("resources/playos_car.glb");
     PLAYOS_LOG_I(TAG, "model loaded: meshes=%d materials=%d (%s)",
                  model.meshCount, model.materialCount,
                  model.meshCount > 0 ? "ok" : "EMPTY");
     if (model.meshCount <= 0)
     {
-        PLAYOS_LOG_E(TAG, "failed to load old_car_new.glb — exiting");
+        PLAYOS_LOG_E(TAG, "failed to load playos_car.glb — exiting");
         CloseWindow();
         return 1;
     }

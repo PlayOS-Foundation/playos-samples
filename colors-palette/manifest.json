@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "Renders raylib's 21 built-in colors as an interactive 7x3 grid. D-pad moves the selection cursor, A toggles name labels, B quits.",
   "icon": "assets/icon.png"
 }

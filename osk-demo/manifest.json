@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": true,
   "network": false,
+  "license": "MIT",
   "description": "Sprint 17 OSK proof: a game raises the system on-screen keyboard through libplayos and echoes the committed text. The keyboard is rendered by the trusted overlay, not by the game, so it cannot be faked.",
   "icon": "assets/icon.png"
 }

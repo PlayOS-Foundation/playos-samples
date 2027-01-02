@@ -8,6 +8,7 @@
   "architecture": "x86_64",
   "controllers": false,
   "network": true,
+  "license": "MIT",
   "description": "PlayOSUniverse leaderboard, achievement and versioned cloud-save reference using libplayos cloud services with local-first offline fallback.",
   "icon": "assets/icon.png",
   "leaderboards": [

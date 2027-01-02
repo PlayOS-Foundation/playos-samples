@@ -1,0 +1,7 @@
+PlayOS — playos-samples
+Copyright (c) 2026-2027 PlayOS contributors
+
+This repository is licensed under the MIT License (see LICENSE), with the
+explicit exception of `metracker/` (GPL-2.0-or-later; see metracker/LICENSE)
+and third-party/vendored material listed in THIRD_PARTY_NOTICES.md. The MIT
+License does not apply to that third-party material or to PlayOS brand marks.

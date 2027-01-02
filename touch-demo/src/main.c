@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 /* PlayOS touch demo: proves GetTouchPosition() reaches a real game, through
  * raylib -> libplayos -> evdev (ADR-0013). */
 #include <raylib.h>

@@ -1,7 +1,7 @@
 # com.playos.sample-audio-module
 
 A PlayOS port of raylib's `audio_module_playing` example. Streams the
-FastTracker II module `resources/mini1111.xm` through raylib's jar_xm backend
+Tracker module `resources/demo.mod` (an original 3-pattern demo module generated for this sample) through raylib's module backend
 and renders a pulsing-circle visualizer plus a playback progress bar.
 
 ## Controls

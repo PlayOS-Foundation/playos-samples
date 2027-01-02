@@ -22,6 +22,10 @@ There is no pointer on device, so bunnies spawn at the scene center and fan out 
 - raylib gamepad input (`IsGamepadAvailable`, `IsGamepadButtonPressed`/`_Down`) — the PlayOS raylib backend exposes one logical controller fed from `libplayos`.
 - raylib `RenderTexture` — the scene canvas (`LoadRenderTexture`, `BeginTextureMode`/`EndTextureMode`, `UnloadRenderTexture`).
 
+## Credits
+
+The `raybunny.png` texture is CC0 by VoidSrc via raylib examples; see `../THIRD_PARTY_NOTICES.md`.
+
 ## Build
 
 ```sh
